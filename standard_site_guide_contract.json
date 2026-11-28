@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-11-27T08:29:50.098Z",
+  "generated_at": "2026-11-28T14:36:47.353Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -274,6 +274,12 @@
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl3bfvy\">"
     },
     {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/is-there-a-phonics-app-that-shows-parents-what-their-child-has-learned-and-where-they-need-more-practice.html",
+      "app_key": "lumiletterspro",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl3m6zq",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl3m6zq\">"
+    },
+    {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/is-there-an-app-that-turns-toothbrushing-and-morning-routines-into-a-game-for-my-4-year-old.html",
       "app_key": "lumimission",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl5bcou",
@@ -326,6 +332,12 @@
       "app_key": "gmoney",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbkztndr",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbkztndr\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/what-is-the-best-math-app-for-kids-that-builds-real-problem-solving-not-just-drills.html",
+      "app_key": "lumimath",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3muh7v32r6inb",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3muh7v32r6inb\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/what-is-the-best-phonics-app-for-a-3-year-old-who-can-t-read-yet.html",
