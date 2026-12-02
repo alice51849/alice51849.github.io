@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-01T00:32:54.277Z",
+  "generated_at": "2026-12-02T00:37:29.993Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -148,6 +148,12 @@
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl54uyj\">"
     },
     {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-do-i-know-if-i-need-an-umbrella-or-sunscreen-today.html",
+      "app_key": "lumiweather",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dsnf2b",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dsnf2b\">"
+    },
+    {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-do-i-know-if-today-s-weather-is-suitable-for-taking-my-toddler-to-the-playground.html",
       "app_key": "lumiweather",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl67e5d",
@@ -290,6 +296,12 @@
       "app_key": "lumimath",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl43liw",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl43liw\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/kids-morning-routine-chart-app-no-ads-pay-once-visual-rewards.html",
+      "app_key": "lumimissionpro",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl5oocf",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl5oocf\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/my-child-starts-grade-1-in-september-and-doesn-t-know-any-bopomofo-yet-will-they-fall-behind.html",
