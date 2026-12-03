@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-02T00:37:29.993Z",
+  "generated_at": "2026-12-03T05:47:25.492Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -15,6 +15,12 @@
     "discovery_link_tag": "<link rel=\"site.standard.publication\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg\">"
   },
   "documents": [
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/app-to-black-out-text-in-a-pdf-on-iphone.html",
+      "app_key": "maskmyfile",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq55hud2",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq55hud2\">"
+    },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/app-to-block-social-media-and-youtube-before-bed-iphone.html",
       "app_key": "lockhour",
@@ -512,6 +518,12 @@
       "app_key": "ledmovingtext",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mvtunmrf5kqr",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mvtunmrf5kqr\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/metrotimehelper.html",
+      "app_key": "metrotimehelper",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mzii7giaa2bx",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mzii7giaa2bx\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/mochidonestamp.html",
