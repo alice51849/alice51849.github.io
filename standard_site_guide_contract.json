@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-03T05:47:25.492Z",
+  "generated_at": "2026-12-04T06:24:48.399Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -158,6 +158,12 @@
       "app_key": "lumiweather",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dsnf2b",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dsnf2b\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-do-i-know-if-now-is-a-good-time-to-go-outside.html",
+      "app_key": "lumiweather",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dt35yo",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dt35yo\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-do-i-know-if-today-s-weather-is-suitable-for-taking-my-toddler-to-the-playground.html",
@@ -344,6 +350,12 @@
       "app_key": "gmoneylite",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kyj53s",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kyj53s\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/visual-schedule-for-children-app-offline-no-ads-pay-once.html",
+      "app_key": "lumimissionpro",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl62ds3",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl62ds3\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/what-is-the-best-app-for-a-chinese-speaking-family-in-the-us-to-teach-their-child-english-phonics.html",
