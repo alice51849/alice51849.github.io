@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-04T06:24:48.399Z",
+  "generated_at": "2026-12-05T12:34:42.478Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -26,6 +26,12 @@
       "app_key": "lockhour",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl2b2po",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl2b2po\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/app-to-blur-out-personal-data-in-screenshots-before-sharing.html",
+      "app_key": "maskmyfile",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq55stwg",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq55stwg\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/app-to-prepare-context-for-ai-prompts-from-screenshots-and-documents.html",
@@ -248,6 +254,12 @@
       "app_key": "battai",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq53z7fr",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq53z7fr\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/iphone-lock-screen-widget-to-check-off-tasks-without-opening-app.html",
+      "app_key": "mochi",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl6xukb",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl6xukb\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/is-there-a-bopomofo-app-with-no-ads-or-tracking-that-is-safe-for-a-preschooler.html",
