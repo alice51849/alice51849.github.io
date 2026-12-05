@@ -28,10 +28,13 @@ SOURCE = ("https://api.github.com/repos/alice51849/ios-app-guide/contents/"
           ".github/growth/ig-hub/index.html?ref=main")
 MARKER = '<meta name="lumi-ig-hub" content="1">'
 APP_STORE = re.compile(r'href="(https://apps\.apple\.com/[^"]+)"')
+# ig_bio_<app> on every button; igc_<app> on the latest-posts button of an app whose newest post is a carousel
+# (ios-app-guide ig_bio_hub.CAMPAIGN_RE, 00_GrowthEngine reports/outreach_scale/ct_fix_2026-12-05.md item 3).
+CAMPAIGN = r"(?:ig_bio|igc)_[a-z0-9]{1,23}"
 GOOD_APP_STORE = re.compile(r"https://apps\.apple\.com/(?:[a-z]{2}/)?app/id\d+\?pt=118326163"
-                            r"&amp;ct=ig_bio_[a-z0-9]{1,23}&amp;mt=8")
+                            r"&amp;ct=" + CAMPAIGN + r"&amp;mt=8")
 GOOD_PLAY = re.compile(r"https://play\.google\.com/store/apps/details\?id=[A-Za-z0-9_.]+"
-                       r"&amp;referrer=utm_source%3Dig_bio_[a-z0-9]{1,23}%26utm_campaign%3D[a-z0-9_]+")
+                       r"&amp;referrer=utm_source%3D" + CAMPAIGN + r"%26utm_campaign%3D[a-z0-9_]+")
 MIN_APPS = 10
 MAX_BYTES = 600_000
 

@@ -37,6 +37,13 @@ class ChecksTest(unittest.TestCase):
     def test_a_built_hub_page_passes(self):
         self.assertEqual(hub.problems(page()), [])
 
+    def test_the_carousel_sub_code_passes_and_look_alikes_do_not(self):
+        # ios-app-guide ig_bio_hub.CAMPAIGN_RE: igc_<app> on the latest button of an app whose newest post is a carousel
+        good = page().replace("ct=ig_bio_app3", "ct=igc_app3").replace("utm_source%3Dig_bio_app0", "utm_source%3Digc_app0")
+        self.assertEqual(hub.problems(good), [])
+        for bad in ("ct=igx_app3", "ct=igc_", "ct=igc_App3"):
+            self.assertTrue(hub.problems(page().replace("ct=ig_bio_app3", bad)), bad)
+
     def test_pages_that_must_never_reach_the_profile_link_are_refused(self):
         cases = {
             "no marker": page().replace('<meta name="lumi-ig-hub" content="1">', ""),
