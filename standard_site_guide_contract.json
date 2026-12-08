@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-06T15:22:04.782Z",
+  "generated_at": "2026-12-07T14:53:20.643Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -86,6 +86,12 @@
       "app_key": "gmoneylite",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kxv63d",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kxv63d\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/best-on-device-file-redaction-app-for-freelancers-sharing-client-documents.html",
+      "app_key": "maskmyfile",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kz7y5b",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kz7y5b\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/best-organize-context-for-ai-app.html",
@@ -374,6 +380,12 @@
       "app_key": "lumimissionpro",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl62ds3",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl62ds3\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/what-is-an-outing-score-and-how-do-i-read-it.html",
+      "app_key": "lumiweather",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dtj3fl",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dtj3fl\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/what-is-the-best-app-for-a-chinese-speaking-family-in-the-us-to-teach-their-child-english-phonics.html",
