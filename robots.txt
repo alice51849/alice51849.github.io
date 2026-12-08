@@ -225,6 +225,7 @@ Sitemap: https://open.cait518.cc/unblurry-support/sitemap.xml
 Sitemap: https://open.cait518.cc/usagenow-support/sitemap.xml
 Sitemap: https://open.cait518.cc/wifiaid-lite-support/sitemap.xml
 Sitemap: https://open.cait518.cc/wifiaid-support/sitemap.xml
+Sitemap: https://open.cait518.cc/wordmate-lite-support/sitemap.xml
 Sitemap: https://open.cait518.cc/wordmate-support/sitemap.xml
 Sitemap: https://open.cait518.cc/zipbox-support/sitemap.xml
 
