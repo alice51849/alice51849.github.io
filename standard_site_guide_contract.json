@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-07T14:53:20.643Z",
+  "generated_at": "2026-12-08T14:46:34.873Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -382,6 +382,12 @@
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl62ds3\">"
     },
     {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/what-do-you-get-for-free-in-mochi-to-do.html",
+      "app_key": "mochi",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl754a6",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl754a6\">"
+    },
+    {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/what-is-an-outing-score-and-how-do-i-read-it.html",
       "app_key": "lumiweather",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dtj3fl",
@@ -590,6 +596,12 @@
       "app_key": "caldaily",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3muwdls4iftwq",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3muwdls4iftwq\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/tools/maintenance-next-due-sheet.html",
+      "app_key": "mochidonestamp",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mutqj6lpp52d",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mutqj6lpp52d\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/tools/project-profit-sheet.html",
