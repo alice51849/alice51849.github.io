@@ -68,7 +68,8 @@
   "zipbox-support"
  ],
  "support_sitemaps": {
-  "stayclock-support": "https://open.cait518.cc/stayclock-support/bm-sitemap.xml"
+  "stayclock-support": "https://open.cait518.cc/stayclock-support/bm-sitemap.xml",
+  "wordmate-lite-support": null
  },
  "apps": [
   {
