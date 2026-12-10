@@ -342,6 +342,33 @@
    "play_url": "https://play.google.com/store/apps/details?id=com.caitlyn.hourstag"
   },
   {
+   "key": "jellyday",
+   "name": "JellyDay",
+   "app_store_id": "6835673714",
+   "category": "productivity",
+   "category_label_en": "Productivity",
+   "category_label_zh": "效率工具",
+   "summary_en": "See your day as a timeline: in JellyDay every task is a soft pastel block, and the taller the block, the longer it takes.",
+   "summary_zh": "把一天看成一條時間軸：在 JellyDay 裡，每件事都是一塊柔和的粉彩色塊，事情越久，色塊越高。",
+   "guide_path": "en-US/jellyday.html",
+   "page_url": "https://open.cait518.cc/ios-app-guide/apps/jellyday/",
+   "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.JellyDay",
+   "manual": true
+  },
+  {
+   "key": "kumo",
+   "name": "Kumo",
+   "app_store_id": "6830824515",
+   "category": "health",
+   "category_label_en": "Health",
+   "category_label_zh": "健康",
+   "summary_en": "The scale jumps around every day, so Kumo turns a 10-second weigh-in into a calm 7-day average",
+   "summary_zh": "每天 10 秒記好體重，看 7 日平均，不再被單日起伏嚇到。",
+   "guide_path": "en-US/kumo.html",
+   "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.Kumo",
+   "manual": true
+  },
+  {
    "key": "ledmovingtext",
    "name": "LED Moving Text",
    "app_store_id": "6806639602",
@@ -792,6 +819,20 @@
    "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.TripPlanet"
   },
   {
+   "key": "tripbeecute",
+   "name": "TripBee Cute",
+   "app_store_id": "6826987407",
+   "category": "travel",
+   "category_label_en": "Travel",
+   "category_label_zh": "旅行",
+   "summary_en": "TripBee Cute turns your whole trip into one cute illustrated booklet, with the countdown, flights, day plans and packing list on a single page.",
+   "summary_zh": "不用再翻截圖、訂位信和備忘錄找資料：TripBee Cute 把整趟旅行收進一本可愛的插畫手冊，出國倒數、航班、每日行程和行李清單都在同一頁。",
+   "guide_path": "en-US/tripbeecute.html",
+   "page_url": "https://open.cait518.cc/ios-app-guide/apps/tripbee-cute/",
+   "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.TripBeeCute",
+   "manual": true
+  },
+  {
    "key": "tripbeelite",
    "name": "TripBee Lite",
    "app_store_id": "6791299610",
@@ -925,6 +966,22 @@
    "support_slug": "zipbox-support",
    "guide_path": "en-US/zipbox.html",
    "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.Zipbox"
+  },
+  {
+   "key": "foldparty",
+   "name": "喵喵派對 Meow Party",
+   "app_store_id": "6829184924",
+   "category": "utility",
+   "category_label_en": "More",
+   "category_label_zh": "更多",
+   "summary_en": "200 original cute cat minigames, most of them solo, plus 54 that two players can enjoy face to face on one phone.",
+   "summary_zh": "200 款原創可愛貓咪小遊戲，大多數一個人就能挑戰，其中 54 款支援兩人用同一支手機面對面對戰或合作；在摺疊手機上，摺痕會變成球網、中線或鏡子。",
+   "purchase_en": "Paid download",
+   "purchase_zh": "付費下載",
+   "guide_path": "en-US/foldparty.html",
+   "page_url": "https://open.cait518.cc/ios-app-guide/apps/meow-party/",
+   "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.FoldParty",
+   "manual": true
   }
  ]
 }

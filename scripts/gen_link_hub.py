@@ -117,6 +117,13 @@ INDEX_ONLY_SITEMAPS = (f"{GUIDE_BASE}/sitemap_index.xml",)
 AI_CRAWLERS = (*SEARCH_CRAWLERS, *OTHER_ALLOWED_CRAWLERS)
 
 
+# Manual entries (``"manual": true`` in data/link-hub.json) are apps the finder
+# catalog / support network cannot supply yet.  --refresh carries them over
+# untouched, they have no support site (optional ``page_url`` is shown as 款頁),
+# purchase labels only when verified, and their summaries are printed verbatim.
+MANUAL_OPTIONAL_FIELDS = frozenset({"support_slug", "purchase_en", "purchase_zh"})
+
+
 class HubError(RuntimeError):
     """The hub inputs or the shared root files are not in a usable state."""
 
@@ -159,13 +166,21 @@ def load_data(path: Path = DATA_PATH) -> dict:
             "support_slug",
             "guide_path",
         ):
+            if app.get("manual") and field in MANUAL_OPTIONAL_FIELDS:
+                continue
             if not str(app.get(field) or "").strip():
                 raise HubError(f"{app.get('key')!r} is missing {field}")
         if not str(app["app_store_id"]).isdigit():
             raise HubError(f"{app['key']!r} has a non-numeric App Store id")
         if app["key"] in seen_keys or app["app_store_id"] in seen_ids:
             raise HubError(f"duplicate app entry: {app['key']!r}")
-        if app["support_slug"] not in support_sites:
+        if app.get("manual"):
+            if app.get("support_slug"):
+                raise HubError(f"{app['key']!r} is manual and has no support site")
+            page = app.get("page_url")
+            if page is not None and not str(page).startswith(f"{GUIDE_BASE}/"):
+                raise HubError(f"{app['key']!r} has a page_url off the guide site")
+        elif app["support_slug"] not in support_sites:
             raise HubError(f"{app['key']!r} points at an unknown support site")
         play = app.get("play_url")
         if play is not None and not PLAY_URL_RE.fullmatch(str(play)):
@@ -240,7 +255,7 @@ def refresh_data(
             str(entry.get("play_url") or "")
         )
     }
-    previous = load_data(path) if path.exists() else {"support_sites": []}
+    previous = load_data(path) if path.exists() else {"support_sites": [], "apps": []}
     support_sites = set(sites) | set(previous["support_sites"])
 
     apps = []
@@ -279,6 +294,15 @@ def refresh_data(
         if play:
             entry["play_url"] = play
         apps.append(entry)
+    refreshed_keys = {app["key"] for app in apps}
+    refreshed_ids = {app["app_store_id"] for app in apps}
+    apps.extend(
+        app
+        for app in previous.get("apps", [])
+        if app.get("manual")
+        and app["key"] not in refreshed_keys
+        and app["app_store_id"] not in refreshed_ids
+    )
     apps.sort(key=lambda app: (app["name"].casefold(), app["key"]))
     overrides: dict[str, str | None] = {}
     for slug in sorted(support_sites):
@@ -322,8 +346,32 @@ def guide_url(app: dict) -> str:
     return f"{GUIDE_BASE}/{app['guide_path']}"
 
 
-def support_url(app: dict) -> str:
+def support_url(app: dict) -> str | None:
+    if app.get("manual"):
+        return app.get("page_url")
     return f"{BASE}/{app['support_slug']}/"
+
+
+def support_label(app: dict, default: str) -> str:
+    return "款頁" if app.get("manual") else default
+
+
+def support_anchor(app: dict, default: str) -> str:
+    url = support_url(app)
+    if not url:
+        return ""
+    return f'<a href="{_attr(url)}">{html.escape(support_label(app, default))}</a>'
+
+
+def purchase_suffix(app: dict) -> str:
+    label = str(app.get("purchase_zh") or "").strip()
+    return f" · {html.escape(label)}" if label else ""
+
+
+def summary(app: dict, field: str, limit: int) -> str:
+    if app.get("manual"):
+        return " ".join(str(app[field]).split())
+    return _clip(app[field], limit)
 
 
 def play_url(app: dict) -> str | None:
@@ -403,14 +451,14 @@ def _card(app: dict) -> str:
         '<article class="card">'
         f"<h3>{html.escape(app['name'])}</h3>"
         f'<p class="meta">{html.escape(app["category_label_zh"])}'
-        f" · {html.escape(app['purchase_zh'])}</p>"
-        f"<p>{html.escape(_clip(app['summary_zh'], 120))}</p>"
-        f'<p class="en">{html.escape(_clip(app["summary_en"], 150))}</p>'
+        f"{purchase_suffix(app)}</p>"
+        f"<p>{html.escape(summary(app, 'summary_zh', 120))}</p>"
+        f'<p class="en">{html.escape(summary(app, "summary_en", 150))}</p>'
         '<p class="links">'
         f'<a class="store" href="{_attr(store_url(app))}">App Store</a>'
         f"{_play_link(app)}"
         f'<a href="{_attr(guide_url(app))}">English guide</a>'
-        f'<a href="{_attr(support_url(app))}">支援中心</a>'
+        f'{support_anchor(app, "支援中心")}'
         "</p>"
         "</article>"
     )
@@ -490,7 +538,7 @@ def render_hub_page(data: dict) -> str:
     body = "\n".join(sections)
     description = (
         f"{total} 款 Lumi Studio iPhone App 的完整目錄：每一款都附 App Store "
-        "直達連結、英文使用指南與支援中心。依名稱排序，不是排行榜。"
+        "直達連結與英文使用指南，多數另有支援中心。依名稱排序，不是排行榜。"
     )
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -527,7 +575,7 @@ def render_hub_page(data: dict) -> str:
 <main class="wrap">
 <section class="hero">
 <h1>全部 {total} 款 App</h1>
-<p>每一款都附三個連結：App Store 上架頁、英文使用指南，以及該款專屬的支援中心。名稱依字母排序，這是開發團隊自己維護的目錄，不是排行榜或第三方評比。</p>
+<p>每一款都附 App Store 上架頁與英文使用指南兩個連結，多數另有該款專屬的支援中心。名稱依字母排序，這是開發團隊自己維護的目錄，不是排行榜或第三方評比。</p>
 <p class="note">功能與購買方式來自我們自己核對的 App Store 上架資料；價格與供應地區可能調整，請以商店頁面顯示的為準。</p>
 </section>
 <section class="groups">
@@ -550,11 +598,11 @@ def render_home_block(data: dict) -> str:
         "  <li>"
         f"<b>{html.escape(app['name'])}</b> "
         f'<span>{html.escape(app["category_label_zh"])}'
-        f" · {html.escape(app['purchase_zh'])}</span> "
+        f"{purchase_suffix(app)}</span> "
         f'<a href="{_attr(store_url(app))}">App Store</a>'
         + (f'<a href="{_attr(play_url(app))}">Google Play</a>' if play_url(app) else "")
         + f'<a href="{_attr(guide_url(app))}">English guide</a>'
-        f'<a href="{_attr(support_url(app))}">支援</a>'
+        f'{support_anchor(app, "支援")}'
         "</li>"
         for app in data["apps"]
     )
@@ -576,7 +624,7 @@ def render_home_block(data: dict) -> str:
         "</style>\n"
         f"<h2>全部 {total} 款 App 的指南與支援</h2>\n"
         "<p>每一款 App 都有 App Store 上架頁、一份英文使用指南，"
-        "以及自己的支援中心。以下依名稱排序，不是排行榜。</p>\n"
+        "多數另有自己的支援中心。以下依名稱排序，不是排行榜。</p>\n"
         '<p class="hint">想看完整介紹卡片，請到 <a href="/app/">App 目錄頁</a>。</p>\n'
         f"<ul>\n{rows}\n</ul>\n"
         "</section>\n"
@@ -631,8 +679,8 @@ def render_llms_section(data: dict) -> str:
         LLMS_SECTION_TITLE,
         "",
         (
-            "Every app below has a first-party English guide page and its own "
-            f"support site. Full directory: {BASE}/app/"
+            "Every app below has a first-party English guide page; most also have "
+            f"their own support site. Full directory: {BASE}/app/"
         ),
         "",
         f"- Crawl policy: {BASE}/robots.txt",
@@ -647,8 +695,11 @@ def render_llms_section(data: dict) -> str:
     for app in data["apps"]:
         line = (
             f"- {app['name']} — App Store: {store_url(app)} — "
-            f"guide: {guide_url(app)} — support: {support_url(app)}"
+            f"guide: {guide_url(app)}"
         )
+        if support_url(app):
+            label = "page" if app.get("manual") else "support"
+            line += f" — {label}: {support_url(app)}"
         if play_url(app):
             line += f" — Google Play: {play_url(app)}"
         lines.append(line)
@@ -675,13 +726,13 @@ def _page_language(source: str) -> str:
 
 
 def render_app_block(app: dict, language: str) -> str:
-    guide_label, support_label = APP_LINK_LABELS[language]
+    guide_label, support_text = APP_LINK_LABELS[language]
     return (
         f"\n{APP_BLOCK_START}\n"
         '<div style="margin-top:8px">'
         f'<a href="{_attr(guide_url(app))}">{html.escape(guide_label)}</a>'
         " · "
-        f'<a href="{_attr(support_url(app))}">{html.escape(support_label)}</a>'
+        f'<a href="{_attr(support_url(app))}">{html.escape(support_text)}</a>'
         + (f' · <a href="{_attr(play_url(app))}">Google Play</a>' if play_url(app) else "")
         + "</div>\n"
         f"{APP_BLOCK_END}"
@@ -695,6 +746,8 @@ def sync_app_page(source: str, by_store_id: dict[str, dict]) -> str:
     updated = APP_ALL_APPS_RE.sub(r"\1/app/\2", updated, count=1)
     ids = set(APP_STORE_ID_RE.findall(updated))
     app = by_store_id.get(next(iter(ids))) if len(ids) == 1 else None
+    if app is not None and app.get("manual"):
+        app = None
     updated = APP_BLOCK_RE.sub("", updated)
     if app is None:
         return updated

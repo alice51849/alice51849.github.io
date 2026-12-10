@@ -57,7 +57,8 @@ class LoadDataTests(unittest.TestCase):
         data = hub.load_data()
         self.assertGreaterEqual(len(data["apps"]), 1)
         for app in data["apps"]:
-            self.assertIn(app["support_slug"], data["support_sites"])
+            if not app.get("manual"):
+                self.assertIn(app["support_slug"], data["support_sites"])
 
     def test_rejects_unknown_support_site(self):
         data = snapshot()
@@ -102,7 +103,7 @@ class LinkTests(unittest.TestCase):
         data = hub.load_data()
         for app in data["apps"]:
             self.assertTrue(hub.guide_url(app).startswith(hub.BASE + "/"))
-            self.assertTrue(hub.support_url(app).startswith(hub.BASE + "/"))
+            self.assertTrue((hub.support_url(app) or hub.BASE + "/").startswith(hub.BASE + "/"))
         for location in hub.support_sitemaps(data):
             self.assertTrue(location.startswith(hub.BASE + "/"))
 
@@ -117,7 +118,7 @@ class HubPageTests(unittest.TestCase):
         for app in data["apps"]:
             self.assertIn(hub.store_url(app).replace("&", "&amp;"), page)
             self.assertIn(hub.guide_url(app), page)
-            self.assertIn(hub.support_url(app), page)
+            self.assertIn(hub.support_url(app) or "", page)
 
     def test_item_list_counts_every_app(self):
         data = snapshot()
@@ -275,6 +276,98 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn(f"{hub.BASE}/robots.txt", once)
         self.assertIn(f"{hub.GUIDE_BASE}/llms/index.json", once)
         self.assertIn(hub.CATALOG_URL, once)
+
+
+class ManualAppTests(unittest.TestCase):
+    LONG = "Long manual summary. " * 40
+
+    def _manual(self) -> dict:
+        return {
+            "key": "gamma",
+            "name": "Gamma",
+            "app_store_id": "3333333333",
+            "category": "utility",
+            "category_label_en": "More",
+            "category_label_zh": "更多",
+            "summary_en": self.LONG.strip(),
+            "summary_zh": "很長的手動款摘要。" * 40,
+            "guide_path": "en-US/gamma.html",
+            "manual": True,
+        }
+
+    def test_shipped_apps_are_sorted_by_name(self):
+        apps = hub.load_data()["apps"]
+        self.assertEqual(
+            apps,
+            sorted(apps, key=lambda app: (app["name"].casefold(), app["key"])),
+        )
+
+    def test_manual_app_needs_no_support_site_or_purchase_label(self):
+        data = snapshot()
+        data["apps"].append(self._manual())
+        import json
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "hub.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            loaded = hub.load_data(path)
+        self.assertEqual(len(loaded["apps"]), 3)
+        self.assertIsNone(hub.support_url(self._manual()))
+
+    def test_manual_summary_is_never_clipped(self):
+        app = self._manual()
+        self.assertEqual(hub.summary(app, "summary_en", 50), app["summary_en"])
+        self.assertTrue(hub.summary(snapshot()["apps"][0] | {"summary_en": self.LONG}, "summary_en", 50).endswith("…"))
+
+    def test_refresh_keeps_manual_apps(self):
+        import json
+        import tempfile
+        from unittest import mock
+
+        data = snapshot()
+        manual = self._manual()
+        data["apps"].append(manual)
+        catalog = {
+            "date_modified": "2026-01-01",
+            "apps": [
+                {
+                    "key": "alpha", "name": "Alpha", "verified_live": True,
+                    "app_store_id": "1111111111", "category": "productivity",
+                    "category_labels": {"en": "Productivity", "zh-Hant": "效率工具"},
+                    "summaries": {"en": "Alpha keeps notes offline.", "zh-Hant": "Alpha 讓筆記留在裝置上。"},
+                    "purchase_labels": {"en": "Paid download", "zh-Hant": "付費下載"},
+                },
+                {
+                    "key": "zeta", "name": "Zeta", "verified_live": True,
+                    "app_store_id": "9999999999", "category": "productivity",
+                    "category_labels": {"en": "Productivity", "zh-Hant": "效率工具"},
+                    "summaries": {"en": "Zeta.", "zh-Hant": "Zeta。"},
+                    "purchase_labels": {"en": "Paid download", "zh-Hant": "付費下載"},
+                },
+            ],
+        }
+
+        def fake_fetch(url):
+            return (200, json.dumps(catalog)) if url == hub.CATALOG_URL else (200, "")
+
+        with tempfile.TemporaryDirectory() as folder:
+            folder = pathlib.Path(folder)
+            path = folder / "hub.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            cross = folder / "cross.json"
+            cross.write_text(json.dumps({"sites": {
+                "alpha-support": {"app": "alpha"}, "zeta-support": {"app": "zeta"},
+            }}), encoding="utf-8")
+            android = folder / "android.json"
+            android.write_text(json.dumps({"apps": {}}), encoding="utf-8")
+            with mock.patch.object(hub, "_fetch", fake_fetch):
+                refreshed = hub.refresh_data(
+                    path=path, crosspromo_path=cross, android_snapshot_path=android
+                )
+        names = [app["name"] for app in refreshed["apps"]]
+        self.assertEqual(names, ["Alpha", "Gamma", "Zeta"])
+        self.assertIn(manual, refreshed["apps"])
 
 
 class RepositoryStateTests(unittest.TestCase):
