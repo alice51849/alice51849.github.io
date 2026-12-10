@@ -983,5 +983,15 @@
    "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.FoldParty",
    "manual": true
   }
+ ],
+ "play_only_apps": [
+  {
+   "key": "keymochi",
+   "name": "Keymochi",
+   "category_label_zh": "個人化",
+   "summary_en": "Cute keyboard for 40+ languages: 200 themes, key sounds and foldable layouts.",
+   "summary_zh": "注音倉頡速成都能打，40多國語言・200款可愛鍵盤主題・按鍵音效・摺疊手機排版",
+   "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.Keymochi"
+  }
  ]
 }

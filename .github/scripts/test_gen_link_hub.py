@@ -120,6 +120,25 @@ class HubPageTests(unittest.TestCase):
             self.assertIn(hub.guide_url(app), page)
             self.assertIn(hub.support_url(app) or "", page)
 
+    def test_play_only_section_has_play_link_with_campaign_and_no_app_store(self):
+        data = snapshot()
+        data["play_only_apps"] = [{
+            "key": "demo", "name": "Demo", "category_label_zh": "工具",
+            "summary_en": "e", "summary_zh": "z",
+            "play_url": "https://play.google.com/store/apps/details?id=com.example.Demo",
+        }]
+        page = hub.render_hub_page(data)
+        self.assertIn("僅 Google Play（1）", page)
+        self.assertIn("utm_campaign%3Dhome_demo", page)
+        self.assertIn(f'"numberOfItems":{len(data["apps"])}', hub.render_item_list(data))
+        self.assertEqual(page.count("apps.apple.com"), len(data["apps"]))
+        data["play_only_apps"][0]["play_url"] = "https://example.com/x"
+        with self.assertRaises(hub.HubError):
+            import json, tempfile, pathlib
+            tmp = pathlib.Path(tempfile.mkdtemp()) / "d.json"
+            tmp.write_text(json.dumps(data), encoding="utf-8")
+            hub.load_data(tmp)
+
     def test_item_list_counts_every_app(self):
         data = snapshot()
         payload = hub.render_item_list(data)

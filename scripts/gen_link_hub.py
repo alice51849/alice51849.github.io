@@ -187,6 +187,17 @@ def load_data(path: Path = DATA_PATH) -> dict:
             raise HubError(f"{app['key']!r} has a malformed Google Play link")
         seen_keys.add(app["key"])
         seen_ids.add(app["app_store_id"])
+    for entry in data.get("play_only_apps", []):
+        for field in ("key", "name", "category_label_zh", "summary_en", "summary_zh", "play_url"):
+            if not str(entry.get(field) or "").strip():
+                raise HubError(f"play-only {entry.get('key')!r} is missing {field}")
+        if not PLAY_URL_RE.fullmatch(str(entry["play_url"])):
+            raise HubError(f"play-only {entry['key']!r} has a malformed Google Play link")
+        if entry["key"] in seen_keys:
+            raise HubError(f"duplicate app entry: {entry['key']!r}")
+        if entry["play_url"] in {app.get("play_url") for app in apps}:
+            raise HubError(f"play-only {entry['key']!r} duplicates an app Play link")
+        seen_keys.add(entry["key"])
     return data
 
 
@@ -322,6 +333,14 @@ def refresh_data(
         "support_sitemaps": overrides,
         "apps": apps,
     }
+    play_only = [
+        entry
+        for entry in previous.get("play_only_apps", [])
+        if entry["key"] not in refreshed_keys
+        and entry["play_url"] not in {app.get("play_url") for app in apps}
+    ]
+    if play_only:
+        data["play_only_apps"] = play_only
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(data, ensure_ascii=False, indent=1, sort_keys=False) + "\n",
@@ -464,6 +483,21 @@ def _card(app: dict) -> str:
     )
 
 
+def _play_only_card(entry: dict) -> str:
+    url = play_url(entry)
+    return (
+        '<article class="card">'
+        f"<h3>{html.escape(entry['name'])}</h3>"
+        f'<p class="meta">{html.escape(entry["category_label_zh"])} · 目前僅 Google Play</p>'
+        f"<p>{html.escape(' '.join(entry['summary_zh'].split()))}</p>"
+        f'<p class="en">{html.escape(" ".join(entry["summary_en"].split()))}</p>'
+        '<p class="links">'
+        f'<a class="store" href="{_attr(url)}">Google Play</a>'
+        "</p>"
+        "</article>"
+    )
+
+
 def _grouped(data: dict) -> list[tuple[str, str, list[dict]]]:
     order: list[tuple[str, str]] = []
     buckets: dict[str, list[dict]] = {}
@@ -533,6 +567,14 @@ def render_hub_page(data: dict) -> str:
         cards = "\n".join(_card(app) for app in apps)
         sections.append(
             f"<h2>{html.escape(label)}（{len(apps)}）</h2>\n"
+            f'<div class="grid">\n{cards}\n</div>'
+        )
+    play_only = data.get("play_only_apps", [])
+    if play_only:
+        cards = "\n".join(_play_only_card(entry) for entry in play_only)
+        sections.append(
+            f"<h2>僅 Google Play（{len(play_only)}）</h2>\n"
+            "<p class=\"note\">以下 App 目前只在 Google Play 上架，尚無 iPhone 版；說明取自 Google Play 商店頁，不計入上方 61 款。</p>\n"
             f'<div class="grid">\n{cards}\n</div>'
         )
     body = "\n".join(sections)
