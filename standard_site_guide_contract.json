@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-09T00:43:25.910Z",
+  "generated_at": "2026-12-10T15:22:25.272Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -206,6 +206,18 @@
       "app_key": "picclear",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblahi7e",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblahi7e\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-to-edit-a-batch-of-photos-with-the-same-look-for-a-consistent-feed.html",
+      "app_key": "photocream",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl7ndfs",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl7ndfs\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-to-find-and-delete-duplicate-photos-on-iphone-that-the-photos-app-misses.html",
+      "app_key": "picclear",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblasxdn",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblasxdn\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-to-prepare-for-toeic-while-working-full-time-with-limited-study-time.html",
