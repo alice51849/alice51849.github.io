@@ -548,6 +548,55 @@ def catalog_content(app: dict, record: dict, lang: str) -> dict:
     return content
 
 
+PROVIDER_TOKEN = "118326163"
+CAMPAIGN_PREFIX = "home_"
+LINK_HUB_PATH = ROOT / "data" / "link-hub.json"
+_CAMPAIGN_KEYS: dict[str, str] | None = None
+
+
+def campaign_keys() -> dict[str, str]:
+    """App Store ID -> registry key, from the link hub data (same keys as its links)."""
+
+    global _CAMPAIGN_KEYS
+    if _CAMPAIGN_KEYS is None:
+        try:
+            data = json.loads(LINK_HUB_PATH.read_text(encoding="utf-8"))
+            _CAMPAIGN_KEYS = {
+                str(app["app_store_id"]): str(app["key"])
+                for app in data.get("apps", [])
+                if re.fullmatch(r"[a-z0-9]+", str(app.get("key", "")))
+            }
+        except (OSError, ValueError, KeyError, TypeError):
+            _CAMPAIGN_KEYS = {}
+    return _CAMPAIGN_KEYS
+
+
+def tracked_store_href(store_url: str, app_id: str) -> str:
+    """The HTML-escaped href for a visible download link: this page's own campaign.
+
+    The catalog's own campaign parameters are dropped (they belong to another
+    source); the visible links then carry this site's provider token and the
+    `home_<key>` campaign the link hub block on the same page already uses.
+    Structured data keeps the bare URL. An app with no registry key stays bare.
+    """
+
+    key = campaign_keys().get(app_id)
+    if not key:
+        return store_url
+    return f"{store_url}?pt={PROVIDER_TOKEN}&amp;ct={CAMPAIGN_PREFIX}{key}&amp;mt=8"
+
+
+def track_visible_links(source: str, store_url: str, app_id: str) -> str:
+    href = tracked_store_href(store_url, app_id)
+    if href == store_url:
+        return source
+    return re.sub(
+        r'(<a\b[^>]*?\bhref=")' + re.escape(store_url) + r'(")',
+        lambda match: match.group(1) + href + match.group(2),
+        source,
+    )
+
+
 def smart_banner_block(app_id: str) -> str:
     if not app_id.isdigit():
         raise ValueError("Smart App Banner ID must be numeric")
@@ -630,6 +679,7 @@ def sync_page(path: Path, record: dict, lang: str) -> bool:
     for old in (value["made"] for value in legacy.LANGS.values()):
         source = source.replace(old, purchase_footer(record, lang))
     source = _update_schema(source, record, lang, store_url)
+    source = track_visible_links(source, store_url, app_id)
     validate_page_source(source, record, lang, path)
     original = path.read_text(encoding="utf-8")
     if source == original:
@@ -658,6 +708,9 @@ def validate_page_source(
     linked_ids = set(APP_STORE_URL_RE.findall(source))
     if linked_ids != {app_id}:
         raise ValueError(f"page contains a wrong App Store ID: {path}")
+    tracked = tracked_store_href(store_url, app_id)
+    if tracked != store_url and f'href="{store_url}"' in source:
+        raise ValueError(f"page has an untracked App Store link: {path}")
     schema_match = JSON_LD_RE.search(source)
     if not schema_match:
         raise ValueError(f"page lacks JSON-LD: {path}")
@@ -872,5 +925,32 @@ def main() -> None:
     )
 
 
+def track_existing_pages() -> int:
+    """Apply this site's campaign to the visible links of the pages already on disk.
+
+    Needs no catalog: each page keeps the storefront URL it has. Covers the
+    catalog pages when the catalog sync cannot run (the full sync applies the
+    same rewrite) and the static per-locale marketing, support and privacy
+    pages under app/<slug>/<locale>/ that have no generator in this repository.
+    """
+
+    changed = 0
+    paths = sorted((ROOT / "app").glob("*/**/*.html"))
+    for path in paths:
+        source = path.read_text(encoding="utf-8")
+        ids = set(APP_STORE_URL_RE.findall(source))
+        bare = set(re.findall(r'href="(https://apps\.apple\.com/[^"?]*/id\d+)"', source))
+        if len(ids) != 1 or len(bare) != 1:
+            continue
+        updated = track_visible_links(source, bare.pop(), ids.pop())
+        if updated != source:
+            path.write_text(updated, encoding="utf-8")
+            changed += 1
+    return changed
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--track-links-only"]:
+        print(f"root app link tracking: updated={track_existing_pages()}")
+    else:
+        main()

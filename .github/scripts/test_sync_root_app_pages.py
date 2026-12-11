@@ -212,6 +212,32 @@ Made by Lumi Studio — pay once, no ads, privacy-first.
         self.assertNotIn("ct=", en_url)
         self.assertNotIn("pt=", en_url)
 
+    def test_visible_links_carry_this_sites_campaign_and_schema_stays_bare(self):
+        store = "https://apps.apple.com/us/app/id1234567890"
+        original = sync._CAMPAIGN_KEYS
+        sync._CAMPAIGN_KEYS = {"1234567890": "demoapp"}
+        try:
+            page = (
+                f'<a class="cta" href="{store}" rel="noopener">Get</a>'
+                f'<script>{{"downloadUrl":"{store}"}}</script>'
+            )
+            once = sync.track_visible_links(page, store, "1234567890")
+            self.assertIn(
+                f'href="{store}?pt=118326163&amp;ct=home_demoapp&amp;mt=8"',
+                once,
+            )
+            self.assertIn(f'"downloadUrl":"{store}"', once)
+            normalized = sync.APP_STORE_URL_RE.sub(store, once)
+            self.assertEqual(page, normalized)
+            self.assertEqual(
+                once, sync.track_visible_links(normalized, store, "1234567890")
+            )
+            self.assertEqual(
+                page, sync.track_visible_links(page, store, "9999999999")
+            )
+        finally:
+            sync._CAMPAIGN_KEYS = original
+
     def test_sitemap_lastmod_uses_dirty_state_then_history(self):
         class Result:
             def __init__(self, stdout="", returncode=0):

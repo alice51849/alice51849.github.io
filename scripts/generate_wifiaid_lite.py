@@ -18,6 +18,8 @@ DEFAULT_SOURCE = (
     / "website_localizations.json"
 )
 APP_STORE_URL = "https://apps.apple.com/app/id6793414462"
+# Visible download links carry this site's campaign (same code as the link hub block); structured data stays bare.
+APP_STORE_LINK = APP_STORE_URL + "?pt=118326163&ct=home_wifiaidlite&mt=8"
 BASE_URL = "https://alice51849.github.io/app/wifi-aid-lite"
 ICON_URL = "/assets/icons/wifi-aid-lite.png"
 SUPPORT_EMAIL = "hourstag.app@gmail.com"
@@ -151,7 +153,7 @@ def shell(
 <nav><a class="brand" href="/">✦ Lumi Studio</a>{picker}</nav>
 {content}
 <div class="links">
-<a href="{esc(APP_STORE_URL)}">App Store</a>
+<a href="{esc(APP_STORE_LINK)}">App Store</a>
 <a href="support.html">{esc(values["supportTitle"])}</a>
 <a href="privacy.html">{esc(values["privacyTitle"])}</a>
 </div>
@@ -209,7 +211,7 @@ def marketing_page(locale, values, localizations, *, root_page=False):
 <img class="icon" src="{ICON_URL}" alt="WiFi Aid Lite" width="112" height="112">
 <h1>WiFi Aid Lite</h1>
 <p class="lead">{esc(values["marketingTitle"])}</p>
-<a class="cta" href="{esc(APP_STORE_URL)}">App Store</a>
+<a class="cta" href="{esc(APP_STORE_LINK)}">App Store</a>
 </section>
 <section class="panel">
 <h2>{esc(values["marketingTitle"])}</h2>
