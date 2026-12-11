@@ -51,6 +51,9 @@ PLAY_URL_RE = re.compile(
 # Apple App Store campaign attribution: provider token + per-surface campaign.
 PROVIDER_TOKEN = "118326163"
 CAMPAIGN_PREFIX = "home_"
+# The per-app pages under app/ (the store listing's own marketing and support URLs) use their own
+# campaign prefix, so their clicks are not read as home page traffic (scripts/sync_root_app_pages.py).
+APP_PAGE_CAMPAIGN_PREFIX = "apppage_"
 
 CONTACT_EMAIL = "hourstag.app@gmail.com"
 
@@ -393,14 +396,14 @@ def summary(app: dict, field: str, limit: int) -> str:
     return _clip(app[field], limit)
 
 
-def play_url(app: dict) -> str | None:
+def play_url(app: dict, prefix: str = CAMPAIGN_PREFIX) -> str | None:
     """Google Play direct link with install-referrer campaign, if published."""
 
     if not app.get("play_url"):
         return None
     return (
         f"{app['play_url']}&referrer=utm_source%3Dopen_cait518"
-        f"%26utm_campaign%3D{CAMPAIGN_PREFIX}{app['key']}"
+        f"%26utm_campaign%3D{prefix}{app['key']}"
     )
 
 
@@ -775,7 +778,7 @@ def render_app_block(app: dict, language: str) -> str:
         f'<a href="{_attr(guide_url(app))}">{html.escape(guide_label)}</a>'
         " · "
         f'<a href="{_attr(support_url(app))}">{html.escape(support_text)}</a>'
-        + (f' · <a href="{_attr(play_url(app))}">Google Play</a>' if play_url(app) else "")
+        + (f' · <a href="{_attr(play_url(app, APP_PAGE_CAMPAIGN_PREFIX))}">Google Play</a>' if play_url(app, APP_PAGE_CAMPAIGN_PREFIX) else "")
         + "</div>\n"
         f"{APP_BLOCK_END}"
     )

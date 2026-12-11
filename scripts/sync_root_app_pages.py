@@ -549,7 +549,7 @@ def catalog_content(app: dict, record: dict, lang: str) -> dict:
 
 
 PROVIDER_TOKEN = "118326163"
-CAMPAIGN_PREFIX = "home_"
+CAMPAIGN_PREFIX = "apppage_"
 LINK_HUB_PATH = ROOT / "data" / "link-hub.json"
 _CAMPAIGN_KEYS: dict[str, str] | None = None
 
@@ -576,14 +576,18 @@ def tracked_store_href(store_url: str, app_id: str) -> str:
 
     The catalog's own campaign parameters are dropped (they belong to another
     source); the visible links then carry this site's provider token and the
-    `home_<key>` campaign the link hub block on the same page already uses.
+    `apppage_<key>` campaign, the same one the link hub block on the page uses
+    for its Google Play link (kept apart from the home page's `home_<key>`).
     Structured data keeps the bare URL. An app with no registry key stays bare.
     """
 
     key = campaign_keys().get(app_id)
     if not key:
         return store_url
-    return f"{store_url}?pt={PROVIDER_TOKEN}&amp;ct={CAMPAIGN_PREFIX}{key}&amp;mt=8"
+    campaign = f"{CAMPAIGN_PREFIX}{key}"
+    if len(campaign) > 30:
+        raise ValueError(f"campaign token is longer than 30 characters: {campaign}")
+    return f"{store_url}?pt={PROVIDER_TOKEN}&amp;ct={campaign}&amp;mt=8"
 
 
 def track_visible_links(source: str, store_url: str, app_id: str) -> str:
@@ -932,17 +936,30 @@ def track_existing_pages() -> int:
     catalog pages when the catalog sync cannot run (the full sync applies the
     same rewrite) and the static per-locale marketing, support and privacy
     pages under app/<slug>/<locale>/ that have no generator in this repository.
+    The link hub block's Google Play link on these pages gets the same campaign.
     """
 
     changed = 0
-    paths = sorted((ROOT / "app").glob("*/**/*.html"))
-    for path in paths:
+    href_re = re.compile(r'href="(https://apps\.apple\.com/[^"?]*/id\d+)(?:\?[^"]*)?"')
+    for path in sorted((ROOT / "app").glob("*/**/*.html")):
         source = path.read_text(encoding="utf-8")
         ids = set(APP_STORE_URL_RE.findall(source))
-        bare = set(re.findall(r'href="(https://apps\.apple\.com/[^"?]*/id\d+)"', source))
+        bare = set(href_re.findall(source))
         if len(ids) != 1 or len(bare) != 1:
             continue
-        updated = track_visible_links(source, bare.pop(), ids.pop())
+        store_url, app_id = bare.pop(), ids.pop()
+        key = campaign_keys().get(app_id)
+        if not key:
+            continue
+        updated = re.sub(
+            r'(<a\b[^>]*?\bhref=")' + re.escape(store_url) + r'(?:\?[^"]*)?(")',
+            lambda match: match.group(1) + store_url + match.group(2),
+            source,
+        )
+        updated = track_visible_links(updated, store_url, app_id)
+        updated = updated.replace(
+            f"utm_campaign%3Dhome_{key}", f"utm_campaign%3D{CAMPAIGN_PREFIX}{key}"
+        )
         if updated != source:
             path.write_text(updated, encoding="utf-8")
             changed += 1

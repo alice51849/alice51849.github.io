@@ -19,7 +19,7 @@ DEFAULT_SOURCE = (
 )
 APP_STORE_URL = "https://apps.apple.com/app/id6793414462"
 # Visible download links carry this site's campaign (same code as the link hub block); structured data stays bare.
-APP_STORE_LINK = APP_STORE_URL + "?pt=118326163&ct=home_wifiaidlite&mt=8"
+APP_STORE_LINK = APP_STORE_URL + "?pt=118326163&ct=apppage_wifiaidlite&mt=8"
 BASE_URL = "https://alice51849.github.io/app/wifi-aid-lite"
 ICON_URL = "/assets/icons/wifi-aid-lite.png"
 SUPPORT_EMAIL = "hourstag.app@gmail.com"

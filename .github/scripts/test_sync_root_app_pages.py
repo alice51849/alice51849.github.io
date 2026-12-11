@@ -223,7 +223,7 @@ Made by Lumi Studio — pay once, no ads, privacy-first.
             )
             once = sync.track_visible_links(page, store, "1234567890")
             self.assertIn(
-                f'href="{store}?pt=118326163&amp;ct=home_demoapp&amp;mt=8"',
+                f'href="{store}?pt=118326163&amp;ct=apppage_demoapp&amp;mt=8"',
                 once,
             )
             self.assertIn(f'"downloadUrl":"{store}"', once)
