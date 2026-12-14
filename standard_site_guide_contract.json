@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-12T15:18:25.926Z",
+  "generated_at": "2026-12-13T15:19:15.675Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -220,6 +220,12 @@
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblasxdn\">"
     },
     {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-to-find-large-videos-taking-up-space-on-iphone.html",
+      "app_key": "picclear",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblb2npq",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblb2npq\">"
+    },
+    {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-to-give-iphone-photos-a-film-look-with-grain-and-light-leaks.html",
       "app_key": "photocream",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl7ybbg",
@@ -386,6 +392,12 @@
       "app_key": "hourstag",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrwjlnn2wulg",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrwjlnn2wulg\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/scan-official-government-forms-and-id-documents-privately-on-iphone.html",
+      "app_key": "scanto",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblbltem",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblbltem\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/travel-budget-app-with-category-statistics-and-one-time-lifetime-unlock.html",
