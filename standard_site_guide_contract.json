@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-14T15:31:58.489Z",
+  "generated_at": "2026-12-16T01:45:55.103Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -116,6 +116,12 @@
       "app_key": "sereno",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblcdh5y",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblcdh5y\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/best-sleep-sounds-app-iphone-one-time-purchase-no-subscription-2025.html",
+      "app_key": "sereno",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblclck7",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblclck7\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/best-turn-screenshots-into-ai-brief-app.html",
@@ -310,6 +316,12 @@
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl6xukb\">"
     },
     {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/iphone-storage-full-and-won-t-update-how-to-free-space-fast-without-deleting-memories.html",
+      "app_key": "picclear",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mskgsxqvrmfd",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mskgsxqvrmfd\">"
+    },
+    {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/is-there-a-bopomofo-app-with-no-ads-or-tracking-that-is-safe-for-a-preschooler.html",
       "app_key": "lumibopomofopro",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl2ti3l",
@@ -464,6 +476,12 @@
       "app_key": "lumimath",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3muh7v32r6inb",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3muh7v32r6inb\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/what-is-the-best-offline-document-scanner-that-keeps-everything-on-device.html",
+      "app_key": "scanto",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblbtxfm",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblbtxfm\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/what-is-the-best-phonics-app-for-a-3-year-old-who-can-t-read-yet.html",
@@ -638,6 +656,12 @@
       "app_key": "shotinbox",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mtxowiyrlmnd",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mtxowiyrlmnd\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/snapportlite.html",
+      "app_key": "snapportlite",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mshxyecj5egw",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mshxyecj5egw\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/tools/battery-wear-range-sheet.html",
