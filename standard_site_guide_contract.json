@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-17T12:00:15.803Z",
+  "generated_at": "2026-12-18T00:30:03.021Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -296,6 +296,12 @@
       "app_key": "lumibopomofo",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl2n6el",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl2n6el\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-to-turn-an-old-ipad-into-an-always-on-nightstand-clock.html",
+      "app_key": "stayclock",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7duojlo",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7duojlo\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/i-grew-up-learning-bopomofo-in-taiwan-what-is-the-best-app-to-teach-my-child-who-was-born-in-the-us-the-same-way.html",
@@ -674,6 +680,12 @@
       "app_key": "snapportlite",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mshxyecj5egw",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mshxyecj5egw\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/studydown.html",
+      "app_key": "studydown",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dv2ic5",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dv2ic5\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/tools/battery-wear-range-sheet.html",
