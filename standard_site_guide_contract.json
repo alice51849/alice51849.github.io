@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-19T11:07:13.754Z",
+  "generated_at": "2026-12-20T11:50:17.899Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -302,6 +302,12 @@
       "app_key": "lumibopomofo",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl2n6el",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl2n6el\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-to-turn-a-recorded-conversation-into-notes-with-a-summary-and-action-items.html",
+      "app_key": "sononote",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblei3ff",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblei3ff\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-to-turn-an-old-ipad-into-an-always-on-nightstand-clock.html",
@@ -752,6 +758,12 @@
       "app_key": "tripbee",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3n3jy65s6omta",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3n3jy65s6omta\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/tripbeecute.html",
+      "app_key": "tripbeecute",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mznjq2gf6u6v",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mznjq2gf6u6v\">"
     }
   ]
 }
