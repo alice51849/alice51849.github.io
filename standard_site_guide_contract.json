@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-20T11:50:17.899Z",
+  "generated_at": "2026-12-21T13:48:28.285Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -122,6 +122,12 @@
       "app_key": "sereno",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblcdh5y",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblcdh5y\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/best-simple-trip-planner-app-for-one-upcoming-trip-iphone.html",
+      "app_key": "tripbeelite",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kzwna6",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kzwna6\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/best-sleep-sounds-app-iphone-one-time-purchase-no-subscription-2025.html",
@@ -350,6 +356,12 @@
       "app_key": "lumibopomofopro",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl2ti3l",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl2ti3l\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/is-there-a-family-travel-app-where-both-parents-can-track-their-child-s-mission-progress-from-separate-phones.html",
+      "app_key": "tripplanet",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblg3ugj",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblg3ugj\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/is-there-a-fully-unlocked-bopomofo-app-with-no-free-tier-restrictions-for-children.html",
