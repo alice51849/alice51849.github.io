@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-23T00:29:16.251Z",
+  "generated_at": "2026-12-24T13:19:04.531Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -152,6 +152,12 @@
       "app_key": "gmoneylite",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq54ptaf",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq54ptaf\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/can-an-app-actually-fix-motion-blur-in-a-photo.html",
+      "app_key": "unblurry",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblhbsfd",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblhbsfd\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/chore-chart-no-ads-app-for-young-kids-pay-once-no-subscription.html",
