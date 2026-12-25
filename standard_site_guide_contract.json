@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-24T13:19:04.531Z",
+  "generated_at": "2026-12-25T12:51:28.646Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -116,6 +116,12 @@
       "app_key": "photocream",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl7hzfp",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl7hzfp\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/best-pay-once-vocabulary-app-for-iphone-with-no-subscription.html",
+      "app_key": "wordmate",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbliccsh",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbliccsh\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/best-private-app-to-organize-screenshots-and-documents-into-context-before-using-ai.html",
@@ -590,6 +596,12 @@
       "app_key": "cvdesk",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbkzdmdb",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbkzdmdb\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/wifi-diagnostics-app-for-iphone-free.html",
+      "app_key": "wifiaidlite",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq5ajxw3",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mv5slq5ajxw3\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/wishlist-app-that-shows-how-many-work-hours-to-buy-a-goal-pay-once-private.html",
