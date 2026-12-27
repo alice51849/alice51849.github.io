@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-26T11:59:52.006Z",
+  "generated_at": "2026-12-27T12:18:00.680Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -442,6 +442,12 @@
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl3m6zq\">"
     },
     {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/is-there-an-app-that-creates-missions-and-rewards-for-kids-to-keep-them-engaged-during-a-family-vacation.html",
+      "app_key": "tripplanet",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblgnirz",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblgnirz\">"
+    },
+    {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/is-there-an-app-that-turns-toothbrushing-and-morning-routines-into-a-game-for-my-4-year-old.html",
       "app_key": "lumimission",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbl5bcou",
@@ -506,6 +512,12 @@
       "app_key": "gmoneylite",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kyj53s",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3kyj53s\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/travel-itinerary-app-with-a-one-time-unlock-instead-of-a-subscription.html",
+      "app_key": "tripbeelite",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3l2lthx",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrtua3l2lthx\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/visual-schedule-for-children-app-offline-no-ads-pay-once.html",
