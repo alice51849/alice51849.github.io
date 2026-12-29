@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-28T15:15:20.305Z",
+  "generated_at": "2026-12-29T14:35:03.102Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -200,6 +200,12 @@
       "app_key": "snapport",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3n3jy65s64paf",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3n3jy65s64paf\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-can-i-build-a-vocabulary-study-habit-without-uploading-my-learning-data.html",
+      "app_key": "wordmate",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblinn6g",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblinn6g\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-can-my-child-prepare-for-grade-1-bopomofo-over-the-summer-before-school-starts.html",
@@ -770,6 +776,12 @@
       "app_key": "studydown",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dv2ic5",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3myhsh7dv2ic5\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/tools/bandwidth-need-sheet.html",
+      "app_key": "wifiaidlite",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3muwdls4ko4xg",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3muwdls4ko4xg\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/en-US/tools/battery-wear-range-sheet.html",
