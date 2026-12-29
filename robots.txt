@@ -204,7 +204,7 @@ Sitemap: https://open.cait518.cc/maskmyfile-support/sitemap.xml
 Sitemap: https://open.cait518.cc/metrotimehelper-support/sitemap.xml
 Sitemap: https://open.cait518.cc/mochi-donestamp-support/sitemap.xml
 Sitemap: https://open.cait518.cc/mochitodo-support/sitemap.xml
-Sitemap: https://open.cait518.cc/moneytag-support/bm-sitemap.xml
+Sitemap: https://open.cait518.cc/moneytag-support/sitemap.xml
 Sitemap: https://open.cait518.cc/onepageppt-support/sitemap.xml
 Sitemap: https://open.cait518.cc/photocream-support/sitemap.xml
 Sitemap: https://open.cait518.cc/picclear-support/sitemap.xml
