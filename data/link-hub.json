@@ -297,21 +297,6 @@
    "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.GMoneyLite"
   },
   {
-   "key": "gbago",
-   "name": "GBAGo",
-   "app_store_id": "6804564400",
-   "category": "utility",
-   "category_label_en": "More",
-   "category_label_zh": "更多",
-   "summary_en": "GBAGo is a game emulator for iPhone and iPad.",
-   "summary_zh": "GBAGo 是一款適用於 iPhone 和 iPad 的遊戲模擬器。從「檔案」App 匯入你自己的 .gba、.gbc 和 .gb 遊戲檔案（或含有其中之一的 .zip），即可透過螢幕觸控按鍵或遊戲控制器以 60 fps 暢玩。附預覽圖的存檔欄位與每 2",
-   "purchase_en": "Paid download",
-   "purchase_zh": "付費下載",
-   "support_slug": "gbago-support",
-   "guide_path": "en-US/gbago.html",
-   "play_url": "https://play.google.com/store/apps/details?id=com.alice51849.GBAGo"
-  },
-  {
    "key": "hourstaglite",
    "name": "HoursTag Lite",
    "app_store_id": "6794039979",
