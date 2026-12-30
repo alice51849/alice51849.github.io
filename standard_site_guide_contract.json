@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-29T14:35:03.102Z",
+  "generated_at": "2026-12-30T00:43:55.489Z",
   "publication": {
     "url": "https://open.cait518.cc/ios-app-guide",
     "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.publication/3mrocqbkyt6mg",
@@ -206,6 +206,12 @@
       "app_key": "wordmate",
       "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblinn6g",
       "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqblinn6g\">"
+    },
+    {
+      "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-can-i-check-whether-a-vocabulary-app-supports-my-language-before-buying.html",
+      "app_key": "wordmate",
+      "at_uri": "at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbliypkp",
+      "link_tag": "<link rel=\"site.standard.document\" href=\"at://did:plc:kboucnzkxzmqmatvhes4xlt4/site.standard.document/3mrocqbliypkp\">"
     },
     {
       "canonical_url": "https://open.cait518.cc/ios-app-guide/answers/how-can-my-child-prepare-for-grade-1-bopomofo-over-the-summer-before-school-starts.html",
